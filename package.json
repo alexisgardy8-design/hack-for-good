@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "name": "xrpl-commons-july-2023",
+  "description": "Simplified XRPL transactions project",
+  "packageManager": "npm@8.14.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "cd apps/my-app && npm run dev",
+    "intro": "cd apps/intro && npm run start"
+  },
+  "devDependencies": {
+    "typescript": "^5.1.3"
+  }
+}
