@@ -1,16 +1,27 @@
 {
+  "name": "xrpl-transaction-app",
+  "version": "1.0.0",
   "private": true,
-  "name": "xrpl-commons-july-2023",
-  "description": "Simplified XRPL transactions project",
-  "packageManager": "npm@8.14.0",
+  "description": "XRPL Transaction App - Backend + Frontend",
   "workspaces": [
-    "apps/*"
+    "backend",
+    "frontend"
   ],
   "scripts": {
-    "dev": "cd apps/my-app && npm run dev",
-    "intro": "cd apps/intro && npm run start"
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "vite",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build:backend": "cd backend && tsc && node dist/index.js",
+    "build:frontend": "vite build",
+    "preview": "vite preview",
+    "check:backend": "cd backend && tsc --noEmit",
+    "check:frontend": "tsc --noEmit",
+    "check": "npm run check:backend && npm run check:frontend"
   },
+  "keywords": ["xrpl", "blockchain", "typescript", "react"],
+  "author": "",
+  "license": "ISC",
   "devDependencies": {
-    "typescript": "^5.1.3"
+    "concurrently": "^8.2.2"
   }
 }
